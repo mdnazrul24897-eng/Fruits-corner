@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Juice Corner</title>
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5;}
+header{background:#ff5a00;color:white;text-align:center;padding:25px;}
+.container{width:90%;margin:auto;}
+.menu{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.card{background:white;width:250px;padding:20px;text-align:center;border-radius:15px;box-shadow:0 3px 10px #ccc;}
+.card img{width:150px;height:150px;border-radius:50%;object-fit:cover;}
+.price{color:#ff5a00;font-size:22px;font-weight:bold;}
+button{background:#ff5a00;color:white;border:0;padding:12px 25px;border-radius:25px;cursor:pointer;}
+.order-box{background:white;padding:20px;margin:30px auto;border-radius:15px;box-shadow:0 3px 10px #ccc;max-width:500px;}
+input{width:95%;padding:10px;margin:8px;border-radius:5px;border:1px solid #ccc;}
+.bill{background:#222;color:white;padding:15px;border-radius:10px;}
+
+/* প্রিন্ট বোতামের জন্য আলাদা স্টাইল */
+.print-btn {
+    background: #008CBA;
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* --- A4 PRINT STYLES --- */
+@media print {
+    /* A4 পেজ সাইজ নির্ধারণ */
+    @page {
+        size: A4;
+        margin: 20mm;
+    }
+    
+    /* প্রিন্ট করার সময় স্ক্রিনের বাকি সব অংশ লুকিয়ে ফেলা হবে */
+    body *, header, .container, .menu, .order-box, input, button, h2, h3, p, label {
+        display: none !important;
+    }
+    
+    /* শুধুমাত্র ইনভয়েস বা বিলের অংশটি প্রিন্ট হবে */
+    #invoice, #invoice * {
+        display: block !important;
+    }
+    
+    #invoice {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #000;
+        padding: 20px;
+        width: 100%;
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🥤 Fresh Juice Corner</h1><p>Fresh Juice • Fast Delivery</p>
+</header>
+
+
+<div class="container">
+
+<h2 align="center">Our Menu</h2>
+
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1553279768-865429fa0078">
+<h3>🥭 Mango Juice</h3>
+<p class="price">৳120</p>
+<button onclick="addOrder('Mango Juice',120)">Order</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b">
+<h3>🍊 Orange Juice</h3>
+<p class="price">৳100</p>
+<button onclick="addOrder('Orange Juice',100)">Order</button>
+</div>
+
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec">
+<h3>🍓 Mix Fruit Juice</h3>
+<p class="price">৳150</p>
+<button onclick="addOrder('Mix Fruit Juice',150)">Order</button>
+</div>
+
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1577805947697-89e18249d767">
+<h3>🥤 Milk Shake</h3>
+<p class="price">৳130</p>
+<button onclick="addOrder('Milk Shake',130)">Order</button>
+</div>
+
+</div>
+
+
+
+<div class="order-box">
+<h2>🛒 Customer Order</h2>
+
+<p id="product">Product: None</p>
+
+<label>Quantity</label>
+<input type="number" id="qty" value="1" min="1" onchange="calculate()">
+
+
+<p id="total">Total Bill: ৳0</p>
+
+
+<h3>Customer Information</h3>
+
+<input id="name" placeholder="Customer Name">
+
+<input id="phone" placeholder="Phone Number">
+
+<input id="address" placeholder="Delivery Address">
+
+
+<button onclick="confirmOrder()">Confirm Order</button>
+
+<br><br>
+
+<div class="bill" id="invoice">
+Invoice will appear here
+</div>
+
+<!-- প্রিন্ট করার বোতাম (শুরুতে এটি লুকানো থাকবে, অর্ডার কনফার্ম হলে দেখাবে) -->
+<button id="printBtn" class="print-btn" onclick="printInvoice()" style="display:none;">🖨️ Print Invoice</button>
+
+</div>
+
+</div>
+
+
+
+
+<script>
+
+let product="";let price=0;
+
+
+function addOrder(p,pr){
+product=p;price=pr;
+document.getElementById("product").innerHTML="Product: "+product+" (৳"+price+")";
+calculate();
+}
+
+
+
+
+function calculate(){
+let qty=document.getElementById("qty").value;
+let total=price*qty;
+
+document.getElementById("total").innerHTML="Total Bill: ৳"+total;
+
+}
+
+
+
+function confirmOrder(){
+// কিছু সিলেক্ট না করে কনফার্ম চাপলে অ্যালার্ট দেবে
+if(product == "") {
+    alert("Please select a juice first!");
+    return;
+}
+
+let qty=document.getElementById("qty").value;
+let total=price*qty;
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let address=document.getElementById("address").value;
+document.getElementById("invoice").innerHTML=
+"✅ ORDER CONFIRM <br><br>"+
+"Food: "+product+"<br>Price: ৳"+price+
+"<br>Quantity: "+qty+
+"<br>Total Bill: ৳"+total+
+"<br><br>Customer: "+name+
+"<br>Phone: "+phone+
+"<br>Address: "+address+
+"<br><br>Thank You ❤️";
+
+// অর্ডার কনফার্ম হওয়ার পর প্রিন্ট বোতামটি স্ক্রিনে দৃশ্যমান হবে
+document.getElementById("printBtn").style.display = "block";
+}
+
+// প্রিন্ট করার ফাংশন
+function printInvoice() {
+    window.print();
+}
+
+</script>
+
+</body></html>
